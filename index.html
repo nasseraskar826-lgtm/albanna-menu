@@ -16,7 +16,7 @@
 <meta property="og:type" content="restaurant">
 <link rel="preload" href="assets/fonts/hello-sunny.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/marhey.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=5">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Albanna","alternateName":"البنا","foundingDate":"1953",
 "servesCuisine":["Lebanese","Shawarma","Grill"],"telephone":"+961 71 775592",
@@ -64,7 +64,7 @@
   <section class="hero" aria-labelledby="heroTitle">
     <div class="hero__in wrap">
       <div class="hero__copy">
-        <img class="hero__word" src="assets/img/wordmark.webp" alt="البنا Albanna, in town since 1953" width="874" height="700">
+        <img class="hero__icon" src="assets/img/icon.webp" alt="Albanna, in town since 1953" width="499" height="477">
         <h1 id="heroTitle" data-i18n="hero.title">From Sawfar to the world</h1>
         <p class="hero__lead" data-i18n="hero.lead">The family snack on the old Sawfar road. Same fire, same garlic, same family, since 1953.</p>
         <div class="hero__cta">
@@ -80,104 +80,105 @@
   </section>
 
   <!-- MENU -->
-  <section class="sec menu is-list" id="menu" aria-labelledby="menuTitle">
-    <div class="wrap">
-      <div class="sec__head">
-        <div>
-          <p class="kicker" data-i18n="menu.kicker">The menu</p>
-          <h2 class="display" id="menuTitle" data-i18n="menu.title">What's cooking</h2>
-        </div>
-        <div class="menu__opts">
-          <div class="seg seg--sm" role="group" aria-label="Currency">
-            <button type="button" data-cur="ll" aria-pressed="true">LL</button>
-            <button type="button" data-cur="usd" aria-pressed="false">$</button>
-          </div>
-          <div class="seg seg--sm" role="group" aria-label="Menu view">
-            <button type="button" data-view="list" aria-pressed="true" data-i18n="menu.list">List</button>
-            <button type="button" data-view="tray" aria-pressed="false" data-i18n="menu.tray">Spin</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="menubar">
+  <section class="sec menu" id="menu" aria-labelledby="menuTitle">
+    <div class="sec__head">
+      <div>
+        <p class="kicker" data-i18n="menu.kicker">the menu</p>
+        <h2 class="display" id="menuTitle" data-i18n="menu.title">Spin the tray.</h2>
         <div class="cats" role="tablist" aria-label="Menu categories" id="cats"></div>
-        <label class="search"><svg width="18" height="18"><use href="#i-search"/></svg><span class="sr" data-i18n="menu.search">Search the menu</span><input type="search" id="q" data-i18n-ph="menu.search" placeholder="Search the menu"></label>
       </div>
-
-      <div class="list" id="list"><div id="listBody"></div></div>
-
-      <div class="stage">
-        <div class="detail" id="detail" aria-live="polite"></div>
-        <div class="trayWrap">
-          <div class="tray" id="tray" tabindex="0" role="listbox" aria-label="Dishes on the tray. Use arrow keys to spin.">
-            <div class="tray__disc"></div>
-            <div class="tray__inner"></div>
-            <svg class="tray__ring" id="ring" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="rp" d="M150 150m-132 0a132 132 0 1 1 264 0a132 132 0 1 1-264 0"/></defs><text><textPath href="#rp" id="ringText"></textPath></text></svg>
-            <div class="tray__hero" id="trayHero" aria-hidden="true"></div>
-            <div class="tray__plates" id="plates"></div>
-          </div>
-          <div class="pointer" aria-hidden="true"></div>
+      <div class="viewtoggle">
+        <div class="seg" role="group" aria-label="Currency">
+          <button type="button" data-cur="ll" aria-pressed="true">LL</button>
+          <button type="button" data-cur="usd" aria-pressed="false">$</button>
+        </div>
+        <div class="seg" role="group" aria-label="Menu view">
+          <button type="button" data-view="tray" aria-pressed="true" data-i18n="menu.tray">Tray</button>
+          <button type="button" data-view="list" aria-pressed="false" data-i18n="menu.list">Full menu</button>
         </div>
       </div>
+    </div>
+
+    <div class="stage">
+      <div class="detail" id="detail" aria-live="polite"></div>
+      <div class="trayWrap">
+        <div class="tray" id="tray" tabindex="0" role="listbox" aria-label="Dishes on the tray. Use arrow keys to spin.">
+          <div class="tray__disc"></div>
+          <div class="tray__inner"></div>
+          <svg class="tray__ring" id="ring" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="rp" d="M150 150m-132 0a132 132 0 1 1 264 0a132 132 0 1 1-264 0"/></defs><text><textPath href="#rp" id="ringText"></textPath></text></svg>
+          <div class="tray__hero" id="trayHero" aria-hidden="true"></div>
+          <div class="tray__plates" id="plates"></div>
+        </div>
+        <div class="pointer" aria-hidden="true"></div>
+        <div class="tray__help hand" aria-hidden="true" data-i18n="menu.help">↻ drag the tray</div>
+      </div>
+    </div>
+
+    <div class="list" id="list">
+      <div class="listbar">
+        <label class="search"><svg width="20" height="20"><use href="#i-search"/></svg><span class="sr" data-i18n="menu.search">Search the menu</span><input type="search" id="q" data-i18n-ph="menu.search" placeholder="Search the menu"></label>
+        <button class="btn btn--white" type="button" id="popOnly" aria-pressed="false" data-i18n="menu.popular">★ Popular only</button>
+      </div>
+      <div id="listBody"></div>
     </div>
   </section>
 
   <!-- STORY -->
   <section class="sec story" id="story" aria-labelledby="storyTitle">
-    <div class="wrap">
-      <div class="story__grid">
-        <div class="story__text">
-          <p class="kicker" data-i18n="story.kicker">Since 1953</p>
-          <h2 class="display" id="storyTitle" data-i18n="story.title">Body is aging. Our soul remains.</h2>
-          <p data-i18n="story.p1">Every bite tells a story. It began in <strong>1953</strong> with a passionate chef, <strong>Rafeh Albanna</strong>, whose love for quality, flavour and warm hospitality laid the foundation for a family legacy.</p>
-          <p data-i18n="story.p2">Today the next generations keep his recipes alive, refreshed with a modern twist. From our family to yours, this is more than a meal. It's Sawfar.</p>
-          <div class="founder"><img src="assets/img/face.webp" alt="" width="727" height="898"><div><b data-i18n="story.sig">Rafeh Albanna</b><span data-i18n="story.sigsub">Founder, 1953</span></div></div>
-        </div>
-        <div class="photos" id="photos"></div>
+    <div class="story__grid">
+      <div class="story__text">
+        <p class="kicker" data-i18n="story.kicker">since 1953</p>
+        <h2 class="display" id="storyTitle" data-i18n="story.title">Body is aging. Our soul remains.</h2>
+        <p data-i18n="story.p1">Every bite tells a story. It began in <strong>1953</strong> with a passionate chef, <strong>Rafeh Albanna</strong>, whose love for quality, flavour and warm hospitality laid the foundation for a family legacy.</p>
+        <p data-i18n="story.p2">Today the next generations keep his recipes alive, refreshed with a modern twist. From our family to yours, this is more than a meal. It's Sawfar.</p>
+        <div class="founder"><img src="assets/img/face.webp" alt="" width="727" height="898"><div><b data-i18n="story.sig">Rafeh Albanna</b><span data-i18n="story.sigsub">Founder, 1953</span></div></div>
       </div>
-      <div class="stats" id="stats"></div>
+      <div class="pile" id="pile">
+        <div class="pile__tools"><span class="hand" data-i18n="story.drag">drag the prints →</span><button class="btn btn--sm" type="button" id="shuffle" data-i18n="story.shuffle">Shuffle</button></div>
+      </div>
     </div>
+    <div class="stats" id="stats"></div>
   </section>
 
   <!-- RESERVE + FEEDBACK -->
   <section class="sec" id="reserve" aria-labelledby="resTitle">
-    <div class="wrap">
-      <div class="sec__head"><div><p class="kicker" data-i18n="res.kicker">Pull up a chair</p><h2 class="display" id="resTitle" data-i18n="res.title">Sit with the family.</h2></div></div>
-      <div class="forms">
-        <form class="card" id="resForm">
-          <h3 data-i18n="res.h">Reserve a table</h3>
-          <p data-i18n="res.p">Pick a time. We confirm on WhatsApp.</p>
-          <div class="row2">
-            <div class="field"><label for="rDate" data-i18n="res.date">Date</label><input id="rDate" type="date" required></div>
-            <div class="field"><label for="rTime" data-i18n="res.time">Time</label><input id="rTime" type="time" required value="20:00"></div>
-          </div>
-          <div class="row2">
-            <div class="field"><label for="rGuests" data-i18n="res.guests">Guests</label><input id="rGuests" type="number" min="1" max="40" value="2" required inputmode="numeric"></div>
-            <div class="field"><label for="rName" data-i18n="res.name">Your name</label><input id="rName" type="text" required autocomplete="name"></div>
-          </div>
-          <div class="field"><label for="rNote" data-i18n="res.note">Anything we should know?</label><input id="rNote" type="text"></div>
-          <button class="btn btn--ink" type="submit"><svg><use href="#i-wa"/></svg><span data-i18n="res.send">Send on WhatsApp</span></button>
-        </form>
-        <form class="card" id="fbForm">
-          <h3 data-i18n="fb.h">How was it?</h3>
-          <p data-i18n="fb.p">Tell the family. Every message is read.</p>
-          <div class="field"><span class="lbl" id="rateLbl" data-i18n="fb.rate">Your rating</span><div class="rate" id="rate" role="radiogroup" aria-labelledby="rateLbl"></div></div>
-          <div class="field"><label for="fbDish" data-i18n="fb.dish">What did you eat?</label><select id="fbDish"></select></div>
-          <div class="field"><label for="fbMsg" data-i18n="fb.msg">Your message</label><textarea id="fbMsg"></textarea></div>
-          <button class="btn" type="submit"><svg><use href="#i-wa"/></svg><span data-i18n="fb.send">Send feedback</span></button>
-        </form>
-      </div>
+    <div class="sec__head"><div><p class="kicker" data-i18n="res.kicker">pull up a chair</p><h2 class="display" id="resTitle" data-i18n="res.title">Sit with the family.</h2></div></div>
+    <div class="forms">
+      <form class="card card--o sticker" id="resForm">
+        <img class="card__stamp" src="assets/img/icon.webp" alt="" width="499" height="477">
+        <h3 data-i18n="res.h">Reserve a table</h3>
+        <p data-i18n="res.p">Pick a time. We confirm on WhatsApp.</p>
+        <div class="row2">
+          <div class="field"><label for="rDate" data-i18n="res.date">Date</label><input id="rDate" type="date" required></div>
+          <div class="field"><label for="rTime" data-i18n="res.time">Time</label><input id="rTime" type="time" required value="20:00"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="rGuests" data-i18n="res.guests">Guests</label><input id="rGuests" type="number" min="1" max="40" value="2" required inputmode="numeric"></div>
+          <div class="field"><label for="rName" data-i18n="res.name">Your name</label><input id="rName" type="text" required autocomplete="name"></div>
+        </div>
+        <div class="field"><label for="rNote" data-i18n="res.note">Anything we should know?</label><input id="rNote" type="text"></div>
+        <button class="btn btn--ink" type="submit"><svg><use href="#i-wa"/></svg><span data-i18n="res.send">Send on WhatsApp</span></button>
+      </form>
+      <form class="card sticker" id="fbForm">
+        <h3 data-i18n="fb.h">How was it?</h3>
+        <p data-i18n="fb.p">Tell the family. Every message is read.</p>
+        <div class="field"><span class="lbl" id="rateLbl" data-i18n="fb.rate">Your rating</span><div class="rate" id="rate" role="radiogroup" aria-labelledby="rateLbl"></div></div>
+        <div class="field"><label for="fbDish" data-i18n="fb.dish">What did you eat?</label><select id="fbDish"></select></div>
+        <div class="field"><label for="fbMsg" data-i18n="fb.msg">Your message</label><textarea id="fbMsg"></textarea></div>
+        <button class="btn" type="submit"><svg><use href="#i-wa"/></svg><span data-i18n="fb.send">Send feedback</span></button>
+      </form>
     </div>
   </section>
 
   <!-- VISIT -->
   <section class="sec visit" id="visit" aria-labelledby="visitTitle">
-    <div class="wrap visit__grid">
-      <figure class="media">
+    <div class="visit__grid">
+      <figure class="frame">
         <video src="assets/video/storefront-snow.mp4" poster="assets/video/storefront-snow.webp" autoplay muted loop playsinline preload="none" aria-label="The Albanna storefront in Sawfar in the snow"></video>
+        <figcaption data-i18n="visit.cap">Open, even in the snow.</figcaption>
       </figure>
       <div>
-        <p class="kicker" data-i18n="visit.kicker">Come up the mountain</p>
+        <p class="kicker" data-i18n="visit.kicker">come up the mountain</p>
         <h2 class="display" id="visitTitle" data-i18n="visit.title">Find us in Sawfar.</h2>
         <p class="addr" data-addr></p>
         <div class="vbtns">
@@ -203,7 +204,7 @@
 
 <!-- mobile bar -->
 <nav class="mbar" aria-label="Quick actions">
-  <a href="#menu"><svg width="18" height="18"><use href="#i-search"/></svg><span data-i18n="nav.menu">Menu</span></a>
+  <a href="#menu"><span data-i18n="nav.menu">Menu</span></a>
   <button type="button" class="primary" data-open-cart><svg width="18" height="18"><use href="#i-bag"/></svg><span data-i18n="cart.btn">Order</span><span class="count" data-count>0</span></button>
   <a data-tel href="tel:+96171775592"><svg width="18" height="18"><use href="#i-phone"/></svg><span data-i18n="visit.call">Call</span></a>
 </nav>
@@ -218,7 +219,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/menu-data.js"></script>
-<script src="js/app.js"></script>
+<script src="js/menu-data.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
 </body>
 </html>
